@@ -5,7 +5,7 @@ import tempfile, hashlib, json, io, zipfile, datetime
 from pathlib import Path
 from html import escape
 
-st.set_page_config(page_title="Basky | Credit review",layout="wide")
+st.set_page_config(page_title="Basky 49 · Credit Review",layout="wide")
 st.markdown("""<style>
 .block-container{max-width:1220px;padding-top:2.5rem}
 [data-testid=stMetric]{background:white;border:1px solid #d9e4ed;border-radius:14px;padding:15px}
@@ -22,16 +22,16 @@ def candidates(cols):
     return suggestions(list(cols))
 def digest(b):return hashlib.sha256(b).hexdigest()[:16]
 with st.sidebar:
-    st.markdown('## Basky')
+    st.markdown('## Basky 49')
     st.caption('PRIVATE ASSET DATA TRANSLATOR')
     st.divider()
     source=st.radio('Data source',['Simulated loans','Public filing','Upload file'])
     st.divider()
     st.markdown('**Japan ESR**  \nCorporate private credit')
     st.caption('Shared demo • Credit risk component only. Use public or simulated records.')
-    st.download_button('Download CSV template',(ROOT/'simulated.csv').read_bytes(),'Basky_template.csv')
+    st.download_button('Download CSV template',(ROOT/'simulated.csv').read_bytes(),'Basky49_template.csv')
     st.caption('The template contains simulated approvals. Remove them before reuse.')
-st.caption('BASKY    /    ANALYST WORKSPACE    /    CREDIT REVIEW')
+st.caption('BASKY 49    /    ANALYST WORKSPACE    /    CREDIT REVIEW')
 st.info("Public demo. Use fictitious records and reviewer aliases only. Never upload confidential information.")
 if source=='Public filing':
     df=public()
@@ -151,5 +151,5 @@ with tabs[4]:
     stream=io.BytesIO()
     with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as z:
         for name,content in files.items():z.writestr(name,content)
-    st.download_button('Download full report ZIP',stream.getvalue(),'Basky_reports.zip',type='primary')
+    st.download_button('Download full report ZIP',stream.getvalue(),'Basky49_reports.zip',type='primary')
     for name,data in files.items():st.download_button(name,data,name)
